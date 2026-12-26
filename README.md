@@ -134,3 +134,32 @@ cd 01-spring-web
 ```
 
 For module-specific details, always check each module README from the links above.
+
+---
+
+## Minha entrega — API Inteligente de Reconhecimento de Fala com IA e Java (Bootcamp Itaú - Java com IA)
+
+Fork do repositório oficial da DIO para o desafio final do bootcamp. O foco da minha evolução foi o módulo `05-spring-ai`: uma API de orçamento inteligente que recebe áudio, transcreve para texto, interpreta a intenção com IA e executa funções reais da aplicação.
+
+### O que o projeto faz
+- Recebe um arquivo de áudio enviado pelo cliente (endpoint de transcrição);
+- Transforma o áudio em texto com a Transcription API do Spring AI;
+- Usa `ChatModel`/`ChatClient` para entender a intenção do comando;
+- Executa funções reais via Tool Calling (criar ou consultar transações financeiras);
+- Persiste os dados (banco configurado com Docker) e expõe endpoints REST (`TransactionController`);
+- Gera resposta final para a pessoa usuária, inclusive com síntese de voz (Speech API / Text-to-Speech).
+
+### Como executar
+1. Entre no módulo do projeto final: `cd 05-spring-ai`;
+2. Siga as instruções do README desse módulo (variáveis de ambiente da chave de IA e serviços do Docker Compose);
+3. Suba a infraestrutura com Docker e execute a aplicação Spring Boot (por exemplo, `./gradlew bootRun`, conforme o módulo);
+4. Teste o fluxo principal: envie um áudio para o endpoint de transcrição, confira o texto transcrito, a intenção interpretada e a transação criada/consultada na resposta.
+
+### Melhoria/evolução documentada nesta entrega
+Documentação do fluxo completo voz -> texto -> intenção -> Tool Calling -> persistência -> resposta, com o roteiro de execução e teste acima, para deixar a entrega reproduzível e auditável. Ideias de evolução registradas a partir do Roadmap: novos tipos de consulta financeira, validações antes de salvar uma transação, novas ferramentas de Tool Calling e testes dos fluxos principais.
+
+### Tecnologias utilizadas
+Java, Spring Boot, Spring AI (ChatModel, ChatClient, Tool Calling, Transcription API e Speech API), APIs REST, persistência com Docker e Gradle.
+
+### O que aprendi
+Como conectar IA a uma aplicação Java real sem perder a arquitetura: separar transcrição, interpretação, execução de ferramentas e persistência; tratar o áudio como entrada de um fluxo de negócio (orçamento/transações); e evoluir a API com auditoria e roadmap, em vez de apenas chamar um modelo de linguagem isolado.
